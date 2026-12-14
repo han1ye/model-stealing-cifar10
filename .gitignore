@@ -13,10 +13,6 @@ data/
 *.7z
 *.tar.gz
 
-# 课程课件等外部材料，不放进代码仓库
-*.pptx
-*.ppt
-
 # 临时输出
 outputs_test/
 outputs_smoke/
