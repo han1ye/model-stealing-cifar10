@@ -1,0 +1,34 @@
+# 模型权重（每个约 45MB，跑一次就会重新生成，不进仓库）
+outputs/models/
+outputs_merged/models/
+*.pt
+*.pth
+
+# 数据集（CIFAR-10 约 160MB，MNIST 约 11MB，按 README 的说明自行下载）
+data/
+*.npz
+
+# 打包产物（仓库里有源码，不需要再存一份 zip）
+*.zip
+*.7z
+*.tar.gz
+
+# 课程课件等外部材料，不放进代码仓库
+*.pptx
+*.ppt
+
+# 临时输出
+outputs_test/
+outputs_smoke/
+__pycache__/
+*.pyc
+*.pyo
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 中间产物
+*.html

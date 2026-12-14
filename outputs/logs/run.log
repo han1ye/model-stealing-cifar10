@@ -1,0 +1,185 @@
+============================================================================
+ 黑盒环境下的模型窃取攻击
+ 开始时间 : 2026-11-22 23:36:37
+ 设备     : cuda (NVIDIA GeForce RTX 3060)
+ torch    : 2.6.0+cu124
+ 查询预算 : [10000, 20000, 30000, 40000, 50000]
+============================================================================
+
+[1] 准备数据
+   查询池: 110,000 张（CIFAR-10 训练集 + MNIST 训练集）
+   测试集 CIFAR       : 10,000 张
+   测试集 MNIST       : 10,000 张
+   测试集 CIFAR+MNIST : 20,000 张
+
+[2] 训练目标模型 victim
+   结构 resnet18，参数量 11,173,962，预训练=True
+   训练数据: CIFAR-10（50,000 张）
+    [victim] epoch  1/30  loss 1.9148  acc 0.3492  (19s)
+    [victim] epoch  2/30  loss 1.5053  acc 0.5472  (37s)
+    [victim] epoch  3/30  loss 1.2855  acc 0.6546  (56s)
+    [victim] epoch  4/30  loss 1.1484  acc 0.7199  (74s)
+    [victim] epoch  5/30  loss 1.0608  acc 0.7600  (93s)
+    [victim] epoch  6/30  loss 0.9905  acc 0.7929  (111s)
+    [victim] epoch  7/30  loss 0.9429  acc 0.8154  (130s)
+    [victim] epoch  8/30  loss 0.9062  acc 0.8328  (148s)
+    [victim] epoch  9/30  loss 0.8735  acc 0.8473  (167s)
+    [victim] epoch 10/30  loss 0.8488  acc 0.8582  (185s)
+    [victim] epoch 11/30  loss 0.8313  acc 0.8651  (204s)
+    [victim] epoch 12/30  loss 0.8158  acc 0.8723  (222s)
+    [victim] epoch 13/30  loss 0.8009  acc 0.8786  (241s)
+    [victim] epoch 14/30  loss 0.7919  acc 0.8833  (260s)
+    [victim] epoch 15/30  loss 0.7822  acc 0.8878  (278s)
+    [victim] epoch 16/30  loss 0.7747  acc 0.8909  (297s)
+    [victim] epoch 17/30  loss 0.7633  acc 0.8956  (315s)
+    [victim] epoch 18/30  loss 0.7625  acc 0.8955  (334s)
+    [victim] epoch 19/30  loss 0.7522  acc 0.9010  (352s)
+    [victim] epoch 20/30  loss 0.7514  acc 0.9002  (371s)
+    [victim] epoch 21/30  loss 0.7477  acc 0.9031  (389s)
+    [victim] epoch 22/30  loss 0.7437  acc 0.9044  (408s)
+    [victim] epoch 23/30  loss 0.7419  acc 0.9048  (426s)
+    [victim] epoch 24/30  loss 0.7399  acc 0.9060  (445s)
+    [victim] epoch 25/30  loss 0.7380  acc 0.9064  (464s)
+    [victim] epoch 26/30  loss 0.7372  acc 0.9071  (482s)
+    [victim] epoch 27/30  loss 0.7356  acc 0.9086  (501s)
+    [victim] epoch 28/30  loss 0.7352  acc 0.9082  (519s)
+    [victim] epoch 29/30  loss 0.7360  acc 0.9074  (538s)
+    [victim] epoch 30/30  loss 0.7356  acc 0.9077  (556s)
+   测试 CIFAR       : 准确率 0.9058
+   测试 MNIST       : 准确率 0.1080
+   测试 CIFAR+MNIST : 准确率 0.5069
+
+[3] 窃取：按不同查询预算训练替代模型
+
+  --- 查询预算 10,000 ---
+    [knockoff] 查询 10,000 张，耗时 2.0s
+    [10k] epoch  1/15  loss 1.6868  acc 0.3865  (4s)
+    [10k] epoch  2/15  loss 1.5121  acc 0.4520  (8s)
+    [10k] epoch  3/15  loss 1.4264  acc 0.4792  (11s)
+    [10k] epoch  4/15  loss 1.3594  acc 0.5131  (15s)
+    [10k] epoch  5/15  loss 1.3115  acc 0.5301  (19s)
+    [10k] epoch  6/15  loss 1.2577  acc 0.5496  (23s)
+    [10k] epoch  7/15  loss 1.2113  acc 0.5695  (27s)
+    [10k] epoch  8/15  loss 1.1573  acc 0.5885  (30s)
+    [10k] epoch  9/15  loss 1.1306  acc 0.6013  (34s)
+    [10k] epoch 10/15  loss 1.0879  acc 0.6142  (38s)
+    [10k] epoch 11/15  loss 1.0524  acc 0.6310  (42s)
+    [10k] epoch 12/15  loss 1.0173  acc 0.6403  (45s)
+    [10k] epoch 13/15  loss 1.0066  acc 0.6486  (49s)
+    [10k] epoch 14/15  loss 0.9805  acc 0.6556  (53s)
+    [10k] epoch 15/15  loss 0.9709  acc 0.6578  (57s)
+      CIFAR        accuracy 0.5473   fidelity 0.5598
+      MNIST        accuracy 0.0999   fidelity 0.6942
+      CIFAR+MNIST  accuracy 0.3236   fidelity 0.6270
+
+  --- 查询预算 20,000 ---
+    [knockoff] 查询 20,000 张，耗时 3.9s
+    [20k] epoch  1/15  loss 1.5941  acc 0.4173  (8s)
+    [20k] epoch  2/15  loss 1.3977  acc 0.4919  (15s)
+    [20k] epoch  3/15  loss 1.2881  acc 0.5408  (23s)
+    [20k] epoch  4/15  loss 1.2045  acc 0.5703  (30s)
+    [20k] epoch  5/15  loss 1.1306  acc 0.6007  (37s)
+    [20k] epoch  6/15  loss 1.0674  acc 0.6196  (45s)
+    [20k] epoch  7/15  loss 1.0113  acc 0.6402  (52s)
+    [20k] epoch  8/15  loss 0.9503  acc 0.6563  (60s)
+    [20k] epoch  9/15  loss 0.8983  acc 0.6829  (67s)
+    [20k] epoch 10/15  loss 0.8600  acc 0.6959  (75s)
+    [20k] epoch 11/15  loss 0.8262  acc 0.7034  (82s)
+    [20k] epoch 12/15  loss 0.7899  acc 0.7199  (90s)
+    [20k] epoch 13/15  loss 0.7701  acc 0.7276  (97s)
+    [20k] epoch 14/15  loss 0.7577  acc 0.7304  (105s)
+    [20k] epoch 15/15  loss 0.7435  acc 0.7351  (112s)
+      CIFAR        accuracy 0.6750   fidelity 0.6882
+      MNIST        accuracy 0.0994   fidelity 0.7397
+      CIFAR+MNIST  accuracy 0.3872   fidelity 0.7139
+
+  --- 查询预算 30,000 ---
+    [knockoff] 查询 30,000 张，耗时 6.0s
+    [30k] epoch  1/15  loss 1.5385  acc 0.4428  (11s)
+    [30k] epoch  2/15  loss 1.2979  acc 0.5364  (22s)
+    [30k] epoch  3/15  loss 1.1756  acc 0.5812  (33s)
+    [30k] epoch  4/15  loss 1.0786  acc 0.6139  (45s)
+    [30k] epoch  5/15  loss 0.9910  acc 0.6467  (56s)
+    [30k] epoch  6/15  loss 0.9293  acc 0.6691  (67s)
+    [30k] epoch  7/15  loss 0.8648  acc 0.6911  (78s)
+    [30k] epoch  8/15  loss 0.8221  acc 0.7060  (89s)
+    [30k] epoch  9/15  loss 0.7765  acc 0.7225  (100s)
+    [30k] epoch 10/15  loss 0.7404  acc 0.7344  (111s)
+    [30k] epoch 11/15  loss 0.7052  acc 0.7486  (123s)
+    [30k] epoch 12/15  loss 0.6831  acc 0.7536  (134s)
+    [30k] epoch 13/15  loss 0.6611  acc 0.7621  (145s)
+    [30k] epoch 14/15  loss 0.6491  acc 0.7670  (156s)
+    [30k] epoch 15/15  loss 0.6413  acc 0.7678  (167s)
+      CIFAR        accuracy 0.7335   fidelity 0.7529
+      MNIST        accuracy 0.1002   fidelity 0.7517
+      CIFAR+MNIST  accuracy 0.4169   fidelity 0.7523
+
+  --- 查询预算 40,000 ---
+    [knockoff] 查询 40,000 张，耗时 7.9s
+    [40k] epoch  1/15  loss 1.5066  acc 0.4502  (15s)
+    [40k] epoch  2/15  loss 1.2477  acc 0.5568  (30s)
+    [40k] epoch  3/15  loss 1.1002  acc 0.6086  (45s)
+    [40k] epoch  4/15  loss 0.9825  acc 0.6522  (59s)
+    [40k] epoch  5/15  loss 0.9053  acc 0.6756  (74s)
+    [40k] epoch  6/15  loss 0.8356  acc 0.7007  (89s)
+    [40k] epoch  7/15  loss 0.7892  acc 0.7166  (104s)
+    [40k] epoch  8/15  loss 0.7437  acc 0.7326  (119s)
+    [40k] epoch  9/15  loss 0.7042  acc 0.7442  (134s)
+    [40k] epoch 10/15  loss 0.6736  acc 0.7578  (149s)
+    [40k] epoch 11/15  loss 0.6437  acc 0.7667  (164s)
+    [40k] epoch 12/15  loss 0.6163  acc 0.7741  (178s)
+    [40k] epoch 13/15  loss 0.5960  acc 0.7833  (193s)
+    [40k] epoch 14/15  loss 0.5819  acc 0.7875  (208s)
+    [40k] epoch 15/15  loss 0.5768  acc 0.7896  (223s)
+      CIFAR        accuracy 0.7766   fidelity 0.7934
+      MNIST        accuracy 0.1020   fidelity 0.7650
+      CIFAR+MNIST  accuracy 0.4393   fidelity 0.7792
+
+  --- 查询预算 50,000 ---
+    [knockoff] 查询 50,000 张，耗时 9.8s
+    [50k] epoch  1/15  loss 1.4515  acc 0.4709  (20s)
+    [50k] epoch  2/15  loss 1.1817  acc 0.5808  (39s)
+    [50k] epoch  3/15  loss 1.0264  acc 0.6342  (57s)
+    [50k] epoch  4/15  loss 0.9151  acc 0.6740  (76s)
+    [50k] epoch  5/15  loss 0.8455  acc 0.6974  (94s)
+    [50k] epoch  6/15  loss 0.7854  acc 0.7182  (113s)
+    [50k] epoch  7/15  loss 0.7316  acc 0.7358  (131s)
+    [50k] epoch  8/15  loss 0.6898  acc 0.7501  (150s)
+    [50k] epoch  9/15  loss 0.6568  acc 0.7607  (169s)
+    [50k] epoch 10/15  loss 0.6183  acc 0.7761  (187s)
+    [50k] epoch 11/15  loss 0.5870  acc 0.7867  (206s)
+    [50k] epoch 12/15  loss 0.5700  acc 0.7914  (224s)
+    [50k] epoch 13/15  loss 0.5471  acc 0.8004  (243s)
+    [50k] epoch 14/15  loss 0.5337  acc 0.8047  (261s)
+    [50k] epoch 15/15  loss 0.5252  acc 0.8079  (280s)
+      CIFAR        accuracy 0.8045   fidelity 0.8191
+      MNIST        accuracy 0.1043   fidelity 0.7663
+      CIFAR+MNIST  accuracy 0.4544   fidelity 0.7927
+
+[4] 生成图表
+   [图] 00_pipeline.png
+   [图] 01_queries_vs_accuracy.png
+   [图] 02_fidelity.png
+   [图] 03_knockoff_training.png
+   [图] 04_query_pool.png
+   [图] 05_summary_table.png
+   [图] 05_victim_training.png
+   [图] 06_confusion_cifar.png
+   [图] 06_summary_table.png
+   [图] 07_confusion_cifar.png
+   [图] 07_terminal_train.png
+   [图] 08_terminal_result.png
+
+============================================================================
+ 最终结果
+============================================================================
+ 目标模型 victim: CIFAR 0.9058  MNIST 0.1080  CIFAR+MNIST 0.5069
+       查询次数     CIFAR   CIFAR+MNIST     MNIST  fidelity
+     10,000    0.5473        0.3236    0.0999    0.5598
+     20,000    0.6750        0.3872    0.0994    0.6882
+     30,000    0.7335        0.4169    0.1002    0.7529
+     40,000    0.7766        0.4393    0.1020    0.7934
+     50,000    0.8045        0.4544    0.1043    0.8191
+============================================================================
+ 总耗时 25.5 分钟
+============================================================================

@@ -1,0 +1,25 @@
+# 安装依赖（Windows + CUDA 12.4）
+#
+# 注意：torch 2.9.1 在本机会出现 c10.dll 初始化失败，2.6.0+cu124 实测可用。
+# CUDA 版 torch/torchvision 不在 PyPI 上，需要指定 PyTorch 官方索引。
+#
+# 用法：
+#     pip install -r requirements.txt
+#
+# 只有 CPU 的话，把两行 +cu124 换成 +cpu，索引改成：
+#     --extra-index-url https://download.pytorch.org/whl/cpu
+
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+
+timm==1.0.31
+numpy==2.5.5
+matplotlib==3.11.2
+tqdm==4.70.1
+
+# 其余依赖（sympy / networkx / jinja2 / filelock / fsspec / pillow 等）由 pip 自动装。
+#
+# 说明：timm 的预训练权重来自 HuggingFace，国内需要设置
+#     set HF_ENDPOINT=https://hf-mirror.com
+# 代码里（src/models.py）已经默认设置，不用手动加。

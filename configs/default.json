@@ -1,0 +1,41 @@
+{
+  "_说明": "所有超参数集中在这里，命令行可覆盖。改配置比改代码安全。",
+  "seed": 0,
+  "outdir": "outputs",
+  "victim_data": "cifar",
+
+  "data": {
+    "cifar_path": "",
+    "mnist_path": "",
+    "batch_size": 256,
+    "num_workers": 0
+  },
+
+  "victim": {
+    "_说明": "目标模型：ImageNet 预训练的 ResNet-18（CIFAR 版 stem），在 CIFAR-10 上微调",
+    "arch": "resnet18",
+    "pretrained": true,
+    "cifar_stem": true,
+    "epochs": 30,
+    "optimizer": "sgd",
+    "lr": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "label_smoothing": 0.1,
+    "augment": true
+  },
+
+  "knockoff": {
+    "_说明": "替代模型：同样结构但从零训练，只能靠查询拿到的硬标签",
+    "arch": "resnet18",
+    "pretrained": false,
+    "cifar_stem": true,
+    "epochs": 15,
+    "optimizer": "adamw",
+    "lr": 0.001,
+    "weight_decay": 0.0005,
+    "label_smoothing": 0.0,
+    "augment": true,
+    "budgets": [10000, 20000, 30000, 40000, 50000]
+  }
+}
